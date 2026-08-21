@@ -5,11 +5,7 @@ import { useState } from 'react';
 
 export default function AIChat() {
   const [isOpen, setIsOpen] = useState(false);
-  const { messages, input, handleInputChange, handleSubmit, status } = useChat({
-    api: '/api/chat',
-  });
-
-  const isLoading = status === 'streaming' || status === 'submitted';
+  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat();
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
