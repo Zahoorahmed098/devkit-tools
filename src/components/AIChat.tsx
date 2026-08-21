@@ -1,11 +1,21 @@
 'use client';
 
-import { useChat } from 'ai/react';
+import { useChat } from '@ai-sdk/react';
 import { useState } from 'react';
 
 export default function AIChat() {
   const [isOpen, setIsOpen] = useState(false);
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat();
+  const [input, setInput] = useState('');
+  const { messages, sendMessage, status } = useChat();
+
+  const isLoading = status === 'streaming' || status === 'submitted';
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
+    sendMessage({ text: input });
+    setInput('');
+  };
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
@@ -26,15 +36,23 @@ export default function AIChat() {
             {messages.length === 0 && (
               <p className="text-slate-500 text-center text-xs mt-10">Ask me anything about code formatting, JSON, or debugging!</p>
             )}
-            {messages.map((m) => (
-              <div key={m.id} className={`p-3 rounded-lg max-w-[85%] ${m.role === 'user' ? 'bg-blue-600 text-white ml-auto' : 'bg-slate-800 text-slate-200 mr-auto border border-slate-700'}`}>
-                {m.content}
-              </div>
-            ))}
+            {messages.map((m) => {
+              const textContent = m.parts.map(p => (p.type === 'text' ? p.text : '')).join('');
+              return (
+                <div key={m.id} className={`p-3 rounded-lg max-w-[85%] ${m.role === 'user' ? 'bg-blue-600 text-white ml-auto' : 'bg-slate-800 text-slate-200 mr-auto border border-slate-700'}`}>
+                  {textContent}
+                </div>
+              );
+            })}
             {isLoading && <div className="bg-slate-800 text-slate-400 text-xs p-3 rounded-lg w-fit">Thinking...</div>}
           </div>
-          <form onSubmit={handleSubmit} className="p-3 border-t border-slate-800 bg-slate-950 flex gap-2">
-            <input value={input} onChange={handleInputChange} placeholder="Ask DevKit AI..." className="flex-1 bg-slate-900 border border-slate-800 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500" />
+          <form onSubmit={handleSend} className="p-3 border-t border-slate-800 bg-slate-950 flex gap-2">
+            <input 
+              value={input} 
+              onChange={(e) => setInput(e.target.value)} 
+              placeholder="Ask DevKit AI..." 
+              className="flex-1 bg-slate-900 border border-slate-800 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500" 
+            />
             <button type="submit" disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 text-white text-sm px-3 py-2 rounded-lg font-medium disabled:opacity-50">Send</button>
           </form>
         </div>
