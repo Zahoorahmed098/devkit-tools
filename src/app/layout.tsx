@@ -16,6 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "DevKit Tools - Free Client-Side Developer Utilities",
   description: "Fast, private browser utilities for web developers and designers.",
+  other: {
+    "google-site-verification": "Dg3RRyaXc8ANX599Jy9EkmCA8BCaV26VJYwL6UnWgNw",
+    "google-adsense-account": "ca-pub-5681834575283023",
+  },
 };
 
 export default function RootLayout({
@@ -26,14 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta
-          name="google-site-verification"
-          content="Dg3RRyaXc8ANX599Jy9EkmCA8BCaV26VJYwL6UnWgNw"
-        />
-        <meta
-          name="google-adsense-account"
-          content="ca-pub-5681834575283023"
-        />
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681834575283023"
