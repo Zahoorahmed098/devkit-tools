@@ -26,11 +26,11 @@ export default function CaseConverterTool() {
       case 'title':
         converted = text.replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase());
         break;
-      case 'camel':
-        converted = text
-          .toLowerCase()
-          .replace(/[^a border-b border-slate-800-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase());
-        break;
+     case 'camel':
+       converted = text
+         .toLowerCase()
+         .replace(/[^a-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase());
+       break;
       case 'snake':
         converted = text.trim().toLowerCase().replace(/\s+/g, '_');
         break;
