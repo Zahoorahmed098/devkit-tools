@@ -26,9 +26,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta
+          name="google-site-verification"
+          content="Dg3RRyaXc8ANX599Jy9EkmCA8BCaV26VJYwL6UnWgNw"
+        />
         <Script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681834575283023" 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681834575283023"
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
