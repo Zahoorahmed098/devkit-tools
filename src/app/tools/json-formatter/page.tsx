@@ -1,4 +1,5 @@
 import ToolContent from '@/components/ToolContent';
+import JsonFormatterTool from '@/components/tools/JsonFormatterTool';
 
 export const metadata = {
   title: 'JSON Studio & TypeScript Generator - DevKit Tools',
@@ -13,10 +14,10 @@ export default function JsonFormatterPage() {
         <p className="text-slate-400 mt-2">Validate, format, and convert raw JSON payloads into strongly typed interfaces.</p>
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400 min-h-[250px] flex items-center justify-center">
-        [ JSON & TS Studio Interface ]
-      </div>
+      {/* Real Interactive JSON Utility Component */}
+      <JsonFormatterTool />
 
+      {/* AdSense SEO Text */}
       <ToolContent
         title="JSON Studio & TypeScript Generator"
         description="JSON Studio provides a complete suite for inspecting, formatting, repairing, and converting JSON payloads. Developers can parse complex API responses, generate strongly typed TypeScript interfaces, and catch syntax errors instantly."
