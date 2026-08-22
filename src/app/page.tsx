@@ -38,9 +38,7 @@ const TOOLS = [
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<{ role: 'user' | 'assistant'; content: string }[]>([
-    { role: 'assistant', content: 'Hello! How can I help you with your code or DevKit tools today?' },
-  ]);
+  const [messages, setMessages] = useState<{ role: 'user' | 'assistant'; content: string }[]>([]);
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
@@ -65,18 +63,18 @@ export default function Home() {
       });
 
       const data = await res.json();
-      if (data.reply) {
+      if (res.ok && data.reply) {
         setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
       } else {
         setMessages((prev) => [
           ...prev,
-          { role: 'assistant', content: `Error: ${data.error || 'Failed to generate reply.'}` },
+          { role: 'assistant', content: data.error || `HTTP ${res.status}: Failed to process response.` },
         ]);
       }
     } catch (err: any) {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: 'Network request failed.' },
+        { role: 'assistant', content: `Network failure: ${err.message || 'Failed to reach /api/chat'}` },
       ]);
     } finally {
       setLoading(false);
@@ -170,6 +168,11 @@ export default function Home() {
             </div>
 
             <div className="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+              {messages.length === 0 && (
+                <div className="text-center text-slate-500 my-auto py-8">
+                  Ask a question to start the conversation.
+                </div>
+              )}
               {messages.map((m, idx) => (
                 <div
                   key={idx}
@@ -189,7 +192,7 @@ export default function Home() {
               {loading && (
                 <div className="flex justify-start">
                   <div className="bg-slate-800 p-3 rounded-xl text-slate-400 flex items-center gap-2">
-                    <Loader2 size={14} className="animate-spin" /> Generating answer...
+                    <Loader2 size={14} className="animate-spin" /> Fetching response...
                   </div>
                 </div>
               )}

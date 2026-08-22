@@ -7,22 +7,21 @@ export async function POST(req: Request) {
 
     if (!apiKey) {
       return NextResponse.json(
-        { error: 'Missing GEMINI_API_KEY in Vercel environment variables.' },
+        { error: 'ERR: GEMINI_API_KEY environment variable is missing on Vercel.' },
         { status: 400 }
       );
     }
 
-    // Map messages and ensure payload starts with a 'user' turn
-    const rawContents = messages.map((m: { role: string; content: string }) => ({
-      role: m.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: m.content }],
-    }));
-
-    const firstUserIndex = rawContents.findIndex((m: any) => m.role === 'user');
-    const formattedContents = firstUserIndex !== -1 ? rawContents.slice(firstUserIndex) : [];
+    // Filter and sanitize payload formatting
+    const formattedContents = messages
+      .filter((m: { content: string }) => m.content && m.content.trim().length > 0)
+      .map((m: { role: string; content: string }) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }],
+      }));
 
     if (formattedContents.length === 0) {
-      return NextResponse.json({ error: 'Please enter a message.' }, { status: 400 });
+      return NextResponse.json({ error: 'ERR: Payload is empty.' }, { status: 400 });
     }
 
     const response = await fetch(
@@ -38,7 +37,7 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: data.error?.message || 'Gemini API Error' },
+        { error: `API Error ${response.status}: ${data.error?.message || JSON.stringify(data)}` },
         { status: response.status }
       );
     }
@@ -46,11 +45,14 @@ export async function POST(req: Request) {
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!reply) {
-      return NextResponse.json({ error: 'Empty reply from model.' }, { status: 500 });
+      return NextResponse.json({ error: 'ERR: No content generated from API response.' }, { status: 500 });
     }
 
     return NextResponse.json({ reply });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Server error.' }, { status: 500 });
+    return NextResponse.json(
+      { error: `Server Exception: ${error.message || 'Unknown network error'}` },
+      { status: 500 }
+    );
   }
 }
