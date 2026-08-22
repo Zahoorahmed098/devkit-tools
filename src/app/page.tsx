@@ -1,97 +1,58 @@
-'use client';
-
-import {
-  Code2,
-  Type,
-  FileJson,
-  ArrowRight,
-  Terminal,
-  FileText,
-  ShieldCheck,
-  Palette,
-  Layout,
-  Layers,
-  FileCode,
-} from 'lucide-react';
 import Link from 'next/link';
+import AdBanner from '@/components/AdBanner';
 
-const TOOLS = [
-  { id: 'compiler', name: 'Multi-Language Code Compiler', desc: 'Execute Python, JS, C++, and Java with real-time split-screen error output.', icon: Terminal, category: 'DEVELOPER' },
-  { id: 'ocr', name: 'Image to Text & OCR Converter', desc: 'Extract text from images, convert JPG to PDF/Word/Excel using Tesseract.', icon: FileText, category: 'UTILITY' },
-  { id: 'json-formatter', name: 'JSON Studio & TS Generator', desc: 'Format, validate, minify JSON, and generate TypeScript interfaces.', icon: FileJson, category: 'DEVELOPER' },
-  { id: 'base64', name: 'Base64 Encoder & Decoder', desc: 'Encode and decode Base64 strings, or convert image files to Data URLs.', icon: Code2, category: 'DEVELOPER' },
-  { id: 'jwt', name: 'JWT Token Inspector', desc: 'Decode, inspect header/payload, and check expiry of JWTs.', icon: ShieldCheck, category: 'SECURITY' },
-  { id: 'hash-generator', name: 'UUID & Hash Generator', desc: 'Generate MD5, SHA256, SHA512, and UUID v4 tokens instantly.', icon: ShieldCheck, category: 'SECURITY' },
-  { id: 'flexbox', name: 'Flexbox & Grid Builder', desc: 'Visual CSS layout builder with instant CSS copy-paste output.', icon: Layout, category: 'DESIGN' },
-  { id: 'glassmorphism', name: 'Glassmorphism Generator', desc: 'Customize backdrop blur, opacity, and borders with live CSS preview.', icon: Layers, category: 'DESIGN' },
-  { id: 'color-studio', name: 'Gradient & Color Studio', desc: 'Generate CSS gradients, extract palette, and convert color formats.', icon: Palette, category: 'DESIGN' },
-  { id: 'diff-checker', name: 'Text & Code Diff Checker', desc: 'Compare text and code side-by-side with line highlight detection.', icon: FileCode, category: 'DEVELOPER' },
-  { id: 'markdown-studio', name: 'Markdown Studio & Editor', desc: 'Live split-screen markdown editor with full HTML/PDF preview.', icon: FileText, category: 'WRITING' },
-  { id: 'text-converter', name: 'Text & Case Utility', desc: 'Change case, clean extra spaces, count words, and analyze text metrics.', icon: Type, category: 'UTILITY' },
-];
+export default function HomePage() {
+  const tools = [
+    { title: 'Base64 Encoder/Decoder', desc: 'Encode and decode Base64 strings or files instantly.', href: '/tools/base64', icon: '🔑' },
+    { title: 'Color Studio', desc: 'Color picker, palette generator, and format converter.', href: '/tools/color-studio', icon: '🎨' },
+    { title: 'Code Compiler', desc: 'Execute multi-language code snippets safely in-browser.', href: '/tools/compiler', icon: '⚡' },
+    { title: 'Diff Checker', desc: 'Compare two text files or code blocks for differences.', href: '/tools/diff-checker', icon: '🔍' },
+    { title: 'Flexbox Playground', desc: 'Interactive CSS Flexbox visualizer and generator.', href: '/tools/flexbox', icon: '📐' },
+    { title: 'Glassmorphism Generator', desc: 'Design modern frosted glass UI CSS effects.', href: '/tools/glassmorphism', icon: '✨' },
+    { title: 'Hash Generator', desc: 'Generate secure MD5, SHA-1, SHA-256 hashes.', href: '/tools/hash-generator', icon: '🔒' },
+    { title: 'JSON Studio & Formatter', desc: 'Format, validate, minify JSON, and generate TS types.', href: '/tools/json-formatter', icon: '⚙️' },
+    { title: 'JWT Decoder', desc: 'Decode and inspect JWT headers, payload, and expiry.', href: '/tools/jwt', icon: '🛡️' },
+    { title: 'Markdown Studio', desc: 'Live side-by-side Markdown editor with rich preview.', href: '/tools/markdown-studio', icon: '📝' },
+    { title: 'Image to Text (OCR)', desc: 'Extract clean text from image files directly in-browser.', href: '/tools/ocr', icon: '📷' },
+    { title: 'Text Case Converter', desc: 'Transform text to camelCase, snake_case, UPPERCASE, etc.', href: '/tools/text-converter', icon: '🔤' },
+  ];
 
-export default function Home() {
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans">
-      <header className="border-b border-slate-800/80 bg-[#090d16]/80 backdrop-blur-md sticky top-0 z-40 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-blue-600 rounded-lg text-white">
-            <Code2 size={20} />
-          </div>
-          <div>
-            <h1 className="font-bold text-lg leading-tight">DevKit Tools</h1>
-            <p className="text-xs text-slate-400">12 Free Client-Side Utilities</p>
-          </div>
-        </div>
-        <span className="text-xs bg-blue-500/10 border border-blue-500/20 text-blue-400 px-3 py-1 rounded-full font-medium">
-          AdSense Ready
-        </span>
-      </header>
+    <main className="max-w-6xl mx-auto px-4 py-8">
+      {/* Hero Section */}
+      <div className="text-center py-8">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+          DevKit <span className="text-blue-500">Tools</span>
+        </h1>
+        <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+          Fast, secure, client-side developer utilities and AI Assistant.
+        </p>
+      </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-12 flex flex-col items-center">
-        <div className="text-center space-y-3 max-w-2xl mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            12 Lightning-Fast Developer & Design Tools
-          </h2>
-          <p className="text-sm text-slate-400">
-            Free client-side browser utilities designed to make your web workflow faster. No data leaves your device.
-          </p>
-        </div>
+      {/* Top Ad Placement */}
+      <AdBanner />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-          {TOOLS.map((tool) => {
-            const Icon = tool.icon;
-            return (
-              <Link
-                key={tool.id}
-                href={`/tools/${tool.id}`}
-                className="group relative bg-[#0d1322] border border-slate-800/80 hover:border-blue-500/50 rounded-xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/5"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200">
-                      <Icon size={20} />
-                    </div>
-                    <span className="text-[10px] font-mono tracking-wider text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded uppercase">
-                      {tool.category}
-                    </span>
-                  </div>
-                  <h3 className="font-semibold text-slate-100 group-hover:text-blue-400 transition-colors duration-200">
-                    {tool.name}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                    {tool.desc}
-                  </p>
-                </div>
+      {/* Tools Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        {tools.map((tool) => (
+          <Link
+            key={tool.href}
+            href={tool.href}
+            className="p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-blue-500 transition-colors group"
+          >
+            <div className="text-3xl mb-3">{tool.icon}</div>
+            <h2 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors">
+              {tool.title}
+            </h2>
+            <p className="text-slate-400 text-sm mt-2">{tool.desc}</p>
+          </Link>
+        ))}
+      </div>
 
-                <div className="mt-6 flex items-center text-xs font-medium text-blue-400 gap-1 group-hover:translate-x-1 transition-transform duration-200">
-                  Launch Tool <ArrowRight size={14} />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </main>
-    </div>
+      {/* Bottom Ad Placement */}
+      <div className="mt-12">
+        <AdBanner />
+      </div>
+    </main>
   );
 }
