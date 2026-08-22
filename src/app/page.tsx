@@ -1,68 +1,164 @@
 'use client';
-import { Code2, Sparkles, Type, FileJson, ArrowRight, FileCode, KeyRound, FileDiff, LayoutGrid, Palette, Hash, FileText } from 'lucide-react';
+
+import {
+  Code2,
+  Sparkles,
+  Type,
+  FileJson,
+  ArrowRight,
+  Terminal,
+  FileText,
+  ShieldCheck,
+  Palette,
+  Layout,
+  Layers,
+  FileCode,
+} from 'lucide-react';
 import Link from 'next/link';
 
 const TOOLS = [
-  { id: 'json-formatter', name: 'JSON Studio & TS Generator', desc: 'Format, validate, minify JSON, and generate TypeScript interfaces.', icon: FileJson, badge: 'Developer', href: '/tools/json-formatter' },
-  { id: 'base64', name: 'Base64 Encoder & Decoder', desc: 'Encode and decode Base64 strings, or convert image files to Data URLs.', icon: FileCode, badge: 'Developer', href: '/tools/base64' },
-  { id: 'jwt', name: 'JWT Token Inspector', desc: 'Safely decode headers, payloads, and check expiration claims locally.', icon: KeyRound, badge: 'Developer', href: '/tools/jwt' },
-  { id: 'hash-generator', name: 'UUID v4 Generator', desc: 'Generate cryptographically unique v4 UUID strings instantly.', icon: Hash, badge: 'Developer', href: '/tools/hash-generator' },
-  { id: 'flexbox', name: 'Flexbox & Grid Builder', desc: 'Interactive visual playground to quickly generate Flexbox and Grid CSS.', icon: LayoutGrid, badge: 'Design', href: '/tools/flexbox' },
-  { id: 'glassmorphism', name: 'Glassmorphism Generator', desc: 'Create modern frosted-glass CSS code with real-time preview.', icon: Sparkles, badge: 'Design', href: '/tools/glassmorphism' },
-  { id: 'color-studio', name: 'Gradient & Color Studio', desc: 'Generate multi-angle CSS linear gradients and copy raw CSS.', icon: Palette, badge: 'Design', href: '/tools/color-studio' },
-  { id: 'diff-checker', name: 'Text & Code Diff Checker', desc: 'Compare two text or code snippets side-by-side to highlight changes.', icon: FileDiff, badge: 'Utility', href: '/tools/diff-checker' },
-  { id: 'markdown-studio', name: 'Markdown Editor', desc: 'Write and edit clean Markdown documents directly in browser.', icon: FileText, badge: 'Utility', href: '/tools/markdown-studio' },
-  { id: 'text-converter', name: 'Text & Case Converter', desc: 'Convert text case, count words, characters, and reading time.', icon: Type, badge: 'Utility', href: '/tools/text-converter' },
+  {
+    id: 'compiler',
+    name: 'Multi-Language Code Compiler',
+    desc: 'Execute Python, JS, C++, and Java with real-time split-screen error output.',
+    icon: Terminal,
+    category: 'DEVELOPER',
+  },
+  {
+    id: 'ocr',
+    name: 'Image to Text & OCR Converter',
+    desc: 'Extract text from images, convert JPG to PDF/Word/Excel using Tesseract.',
+    icon: FileText,
+    category: 'UTILITY',
+  },
+  {
+    id: 'json-formatter',
+    name: 'JSON Studio & TS Generator',
+    desc: 'Format, validate, minify JSON, and generate TypeScript interfaces.',
+    icon: FileJson,
+    category: 'DEVELOPER',
+  },
+  {
+    id: 'base64',
+    name: 'Base64 Encoder & Decoder',
+    desc: 'Encode and decode Base64 strings, or convert image files to Data URLs.',
+    icon: Code2,
+    category: 'DEVELOPER',
+  },
+  {
+    id: 'jwt',
+    name: 'JWT Token Inspector',
+    desc: 'Decode, inspect header/payload, and check expiry of JWTs.',
+    icon: ShieldCheck,
+    category: 'SECURITY',
+  },
+  {
+    id: 'hash-generator',
+    name: 'UUID & Hash Generator',
+    desc: 'Generate MD5, SHA256, SHA512, and UUID v4 tokens instantly.',
+    icon: ShieldCheck,
+    category: 'SECURITY',
+  },
+  {
+    id: 'flexbox',
+    name: 'Flexbox & Grid Builder',
+    desc: 'Visual CSS layout builder with instant CSS copy-paste output.',
+    icon: Layout,
+    category: 'DESIGN',
+  },
+  {
+    id: 'glassmorphism',
+    name: 'Glassmorphism Generator',
+    desc: 'Customize backdrop blur, opacity, and borders with live CSS preview.',
+    icon: Layers,
+    category: 'DESIGN',
+  },
+  {
+    id: 'color-studio',
+    name: 'Gradient & Color Studio',
+    desc: 'Generate CSS gradients, extract palette, and convert color formats.',
+    icon: Palette,
+    category: 'DESIGN',
+  },
+  {
+    id: 'diff-checker',
+    name: 'Text & Code Diff Checker',
+    desc: 'Compare text and code side-by-side with line highlight detection.',
+    icon: FileCode,
+    category: 'DEVELOPER',
+  },
+  {
+    id: 'markdown-studio',
+    name: 'Markdown Studio & Editor',
+    desc: 'Live split-screen markdown editor with full HTML/PDF preview.',
+    icon: FileText,
+    category: 'WRITING',
+  },
+  {
+    id: 'text-converter',
+    name: 'Text & Case Utility',
+    desc: 'Change case, clean extra spaces, count words, and analyze text metrics.',
+    icon: Type,
+    category: 'UTILITY',
+  },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col">
-      <header className="border-b border-slate-800 bg-[#0d1322] px-6 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans">
+      <header className="border-b border-slate-800/80 bg-[#090d16]/80 backdrop-blur-md sticky top-0 z-40 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-blue-600 rounded-lg text-white">
             <Code2 size={20} />
           </div>
           <div>
-            <h1 className="font-bold text-lg leading-none">DevKit Tools</h1>
-            <p className="text-xs text-slate-400 mt-0.5">10 Free Client-Side Utilities</p>
+            <h1 className="font-bold text-lg leading-tight">DevKit Tools</h1>
+            <p className="text-xs text-slate-400">12 Free Client-Side Utilities</p>
           </div>
         </div>
-        <span className="text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full font-mono">
+        <span className="text-xs bg-blue-500/10 border border-blue-500/20 text-blue-400 px-3 py-1 rounded-full font-medium">
           AdSense Ready
         </span>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8 space-y-6">
-        <div className="text-center space-y-2 py-6">
-          <h2 className="text-3xl font-extrabold text-white">10 Lightning-Fast Developer & Design Tools</h2>
-          <p className="text-sm text-slate-400 max-w-xl mx-auto">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-12 flex flex-col items-center">
+        <div className="text-center space-y-3 max-w-2xl mb-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            12 Lightning-Fast Developer & Design Tools
+          </h2>
+          <p className="text-sm text-slate-400">
             Free client-side browser utilities designed to make your web workflow faster. No data leaves your device.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
           {TOOLS.map((tool) => {
             const Icon = tool.icon;
             return (
-              <Link key={tool.id} href={tool.href} className="group p-5 rounded-2xl border border-slate-800 bg-[#111827] hover:border-blue-500/50 hover:bg-[#162032] transition-all flex flex-col justify-between">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="p-2.5 rounded-xl bg-blue-600/10 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
+              <Link
+                key={tool.id}
+                href={`/tools/${tool.id}`}
+                className="group relative bg-[#0d1322] border border-slate-800/80 hover:border-blue-500/50 rounded-xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/5"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200">
                       <Icon size={20} />
                     </div>
-                    <span className="text-[10px] uppercase tracking-wider font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
-                      {tool.badge}
+                    <span className="text-[10px] font-mono tracking-wider text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded uppercase">
+                      {tool.category}
                     </span>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-white group-hover:text-blue-400 transition-colors">{tool.name}</h3>
-                    <p className="text-xs text-slate-400 mt-1 line-clamp-2">{tool.desc}</p>
-                  </div>
+                  <h3 className="font-semibold text-slate-100 group-hover:text-blue-400 transition-colors duration-200">
+                    {tool.name}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                    {tool.desc}
+                  </p>
                 </div>
-                <div className="mt-6 flex items-center gap-1 text-xs font-medium text-blue-400">
-                  <span>Launch Tool</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+
+                <div className="mt-6 flex items-center text-xs font-medium text-blue-400 gap-1 group-hover:translate-x-1 transition-transform duration-200">
+                  Launch Tool <ArrowRight size={14} />
                 </div>
               </Link>
             );
@@ -70,10 +166,16 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-800 bg-[#0d1322] px-6 py-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p>© 2026 DevKit Tools. All rights reserved.</p>
-        <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-      </footer>
+      {/* Floating AI Assistant Button */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <button
+          onClick={() => alert('AI Assistant active. Make sure GEMINI_API_KEY is set in Vercel settings.')}
+          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg shadow-blue-600/30 transition-all hover:scale-105"
+        >
+          <Sparkles size={16} />
+          AI Assistant
+        </button>
+      </div>
     </div>
   );
 }
