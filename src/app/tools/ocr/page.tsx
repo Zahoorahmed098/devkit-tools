@@ -1,5 +1,5 @@
 import ToolContent from '@/components/ToolContent';
-import OcrTool from '@/components/tools/OcrTool'; // Imports your actual OCR interface component
+import OcrTool from '@/components/tools/OcrTool';
 
 export const metadata = {
   title: 'Free Image to Text & OCR Converter - DevKit Tools',
@@ -14,7 +14,7 @@ export default function OcrPage() {
         <p className="text-slate-400 mt-2">Extract clean text from images instantly using browser recognition engines.</p>
       </div>
 
-      {/* Actual Working Interactive OCR Tool */}
+      {/* Interactive OCR Tool */}
       <OcrTool />
 
       {/* AdSense Rich Indexable Content */}
