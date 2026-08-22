@@ -3,49 +3,34 @@ import { NextResponse } from 'next/server';
 export async function POST(req: Request) {
   try {
     const { messages } = await req.json();
-    const lastUserMessage = messages[messages.length - 1]?.content || 'Hello';
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
-      return NextResponse.json(
-        { error: 'GEMINI_API_KEY is not configured in Vercel environment variables.' },
-        { status: 500 }
-      );
+      return NextResponse.json({ reply: 'GROQ_API_KEY is missing in Vercel Environment Variables.' });
     }
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                {
-                  text: `You are DevKit Assistant, a helpful AI helper for developers. Keep answers concise.\nUser: ${lastUserMessage}`,
-                },
-              ],
-            },
-          ],
-        }),
-      }
-    );
+    const formattedMessages = messages.map((m: any) => ({ role: m.role, content: m.content }));
 
-    if (res.status === 429) {
-      return NextResponse.json({
-        reply: 'DevKit AI is receiving high traffic right now. Please wait 15–20 seconds and try again!',
-      });
-    }
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'llama-3.1-8b-instant',
+        messages: [
+          { role: 'system', content: 'You are DevKit Assistant, a helpful AI helper for developers. Keep answers concise.' },
+          ...formattedMessages
+        ],
+        max_tokens: 300
+      })
+    });
 
     const data = await res.json();
-    const assistantReply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response generated.';
-
+    const assistantReply = data?.choices?.[0]?.message?.content || 'No response generated.';
     return NextResponse.json({ reply: assistantReply });
   } catch (err: any) {
-    return NextResponse.json({
-      reply: 'DevKit Assistant encountered a temporary network issue. Please try again in a moment.',
-    });
+    return NextResponse.json({ reply: 'DevKit Assistant network error. Please try again.' });
   }
 }
