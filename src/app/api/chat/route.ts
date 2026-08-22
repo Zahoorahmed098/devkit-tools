@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 const SYSTEM_INSTRUCTION = `You are DevKit Assistant, an expert AI embedded inside the DevKit Tools platform (devkit-tools-nine.vercel.app).
-Your main job is to help users and guide them to use our 12 free client-side developer and design tools:
+Your main job is to assist users and guide them to use our 12 free client-side developer and design tools:
 
 1. Multi-Language Code Compiler (/tools/compiler) - Execute Python, JS, C++, and Java with real-time output.
 2. Image to Text & OCR Converter (/tools/ocr) - Extract text from images and convert JPG to PDF/Word/Excel.
