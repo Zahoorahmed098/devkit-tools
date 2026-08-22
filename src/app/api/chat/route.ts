@@ -7,16 +7,23 @@ export async function POST(req: Request) {
 
     if (!apiKey) {
       return NextResponse.json(
-        { error: 'Missing GEMINI_API_KEY environment variable in Vercel.' },
+        { error: 'Missing GEMINI_API_KEY in Vercel environment variables.' },
         { status: 400 }
       );
     }
 
-    // Format chat history into Google Gemini API payload structure
-    const formattedContents = messages.map((m: { role: string; content: string }) => ({
+    // Map messages and ensure payload starts with a 'user' turn
+    const rawContents = messages.map((m: { role: string; content: string }) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: m.content }],
     }));
+
+    const firstUserIndex = rawContents.findIndex((m: any) => m.role === 'user');
+    const formattedContents = firstUserIndex !== -1 ? rawContents.slice(firstUserIndex) : [];
+
+    if (formattedContents.length === 0) {
+      return NextResponse.json({ error: 'Please enter a message.' }, { status: 400 });
+    }
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
@@ -31,7 +38,7 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: data.error?.message || 'API request failed.' },
+        { error: data.error?.message || 'Gemini API Error' },
         { status: response.status }
       );
     }
@@ -39,14 +46,11 @@ export async function POST(req: Request) {
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!reply) {
-      return NextResponse.json({ error: 'No response received from the AI model.' });
+      return NextResponse.json({ error: 'Empty reply from model.' }, { status: 500 });
     }
 
     return NextResponse.json({ reply });
   } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message || 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: error.message || 'Server error.' }, { status: 500 });
   }
 }
