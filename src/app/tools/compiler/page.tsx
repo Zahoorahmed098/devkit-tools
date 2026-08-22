@@ -5,10 +5,10 @@ import Editor from '@monaco-editor/react';
 import { Play, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 const LANGUAGES = [
-  { id: 'python', name: 'Python 3', defaultCode: 'print("Hello from Python!")' },
-  { id: 'javascript', name: 'JavaScript', defaultCode: 'console.log("Hello from Node.js!");' },
-  { id: 'cpp', name: 'C++', defaultCode: '#include <iostream>\n\nint main() {\n    std::cout << "Hello C++!";\n    return 0;\n}' },
-  { id: 'java', name: 'Java', defaultCode: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello Java!");\n    }\n}' },
+  { id: 'javascript', name: 'JavaScript (Browser)', defaultCode: 'console.log("Hello from JavaScript!");\n\nfor (let i = 1; i <= 3; i++) {\n  console.log(`Step ${i}`);\n}' },
+  { id: 'python', name: 'Python 3', defaultCode: 'print("Hello from Python!")\n\nfor i in range(1, 4):\n    print(f"Count: {i}")' },
+  { id: 'cpp', name: 'C++', defaultCode: '#include <iostream>\n\nint main() {\n    std::cout << "Hello from C++!\\n";\n    return 0;\n}' },
+  { id: 'java', name: 'Java', defaultCode: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello from Java!");\n    }\n}' },
 ];
 
 export default function CodeCompiler() {
@@ -27,9 +27,36 @@ export default function CodeCompiler() {
 
   const runCode = async () => {
     setLoading(true);
-    setOutput('Compiling and executing...');
+    setOutput('Running code...');
     setIsError(false);
 
+    // Client-side execution for JavaScript
+    if (lang.id === 'javascript') {
+      try {
+        let logs: string[] = [];
+        const customConsole = {
+          log: (...args: any[]) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' ')),
+          error: (...args: any[]) => {
+            setIsError(true);
+            logs.push('Error: ' + args.join(' '));
+          },
+          warn: (...args: any[]) => logs.push('Warning: ' + args.join(' ')),
+        };
+
+        const runFn = new Function('console', code);
+        runFn(customConsole);
+
+        setOutput(logs.join('\n') || 'Executed successfully with no output.');
+      } catch (err: any) {
+        setIsError(true);
+        setOutput(err.toString());
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // Backend execution for compiled languages
     try {
       const res = await fetch('/api/execute', {
         method: 'POST',
@@ -52,11 +79,11 @@ export default function CodeCompiler() {
         }
       } else {
         setIsError(true);
-        setOutput(data.message || 'Execution error.');
+        setOutput(data.error || 'Execution error.');
       }
     } catch (err: any) {
       setIsError(true);
-      setOutput('Failed to reach backend.');
+      setOutput('Failed to reach execution backend.');
     } finally {
       setLoading(false);
     }
@@ -87,7 +114,6 @@ export default function CodeCompiler() {
         </div>
       </header>
 
-      {/* Split Screen Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 pt-4 min-h-0">
         <div className="border border-zinc-800 rounded-lg overflow-hidden flex flex-col">
           <div className="bg-zinc-900 px-4 py-2 border-b border-zinc-800 text-xs font-mono text-zinc-400">
