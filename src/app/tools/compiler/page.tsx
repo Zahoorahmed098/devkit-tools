@@ -5,10 +5,26 @@ import Editor from '@monaco-editor/react';
 import { Play, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 const LANGUAGES = [
-  { id: 'javascript', name: 'JavaScript (Browser)', defaultCode: 'console.log("Hello from JavaScript!");\n\nfor (let i = 1; i <= 3; i++) {\n  console.log(`Step ${i}`);\n}' },
-  { id: 'python', name: 'Python 3', defaultCode: 'print("Hello from Python!")\n\nfor i in range(1, 4):\n    print(f"Count: {i}")' },
-  { id: 'cpp', name: 'C++', defaultCode: '#include <iostream>\n\nint main() {\n    std::cout << "Hello from C++!\\n";\n    return 0;\n}' },
-  { id: 'java', name: 'Java', defaultCode: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello from Java!");\n    }\n}' },
+  {
+    id: 'javascript',
+    name: 'JavaScript (Browser)',
+    defaultCode: '// Write standard executable JavaScript\nconst numbers = [1, 2, 3, 4, 5];\nconst squared = numbers.map(n => n * n);\nconsole.log("Squared numbers:", squared);',
+  },
+  {
+    id: 'python',
+    name: 'Python 3',
+    defaultCode: 'print("Hello from Python!")\n\nfor i in range(1, 4):\n    print(f"Count: {i}")',
+  },
+  {
+    id: 'cpp',
+    name: 'C++',
+    defaultCode: '#include <iostream>\n\nint main() {\n    std::cout << "Hello from C++!\\n";\n    return 0;\n}',
+  },
+  {
+    id: 'java',
+    name: 'Java',
+    defaultCode: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello from Java!");\n    }\n}',
+  },
 ];
 
 export default function CodeCompiler() {
@@ -30,12 +46,12 @@ export default function CodeCompiler() {
     setOutput('Running code...');
     setIsError(false);
 
-    // Client-side execution for JavaScript
     if (lang.id === 'javascript') {
       try {
         let logs: string[] = [];
         const customConsole = {
-          log: (...args: any[]) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' ')),
+          log: (...args: any[]) =>
+            logs.push(args.map((a) => (typeof a === 'object' ? JSON.stringify(a) : a)).join(' ')),
           error: (...args: any[]) => {
             setIsError(true);
             logs.push('Error: ' + args.join(' '));
@@ -56,7 +72,6 @@ export default function CodeCompiler() {
       return;
     }
 
-    // Backend execution for compiled languages
     try {
       const res = await fetch('/api/execute', {
         method: 'POST',
@@ -100,7 +115,9 @@ export default function CodeCompiler() {
             className="bg-zinc-900 border border-zinc-800 text-sm rounded-lg px-3 py-1.5 focus:outline-none"
           >
             {LANGUAGES.map((l) => (
-              <option key={l.id} value={l.id}>{l.name}</option>
+              <option key={l.id} value={l.id}>
+                {l.name}
+              </option>
             ))}
           </select>
           <button
@@ -135,9 +152,13 @@ export default function CodeCompiler() {
           <div className="bg-zinc-900 px-4 py-2 border-b border-zinc-800 text-xs font-mono text-zinc-400 flex items-center justify-between">
             <span>Terminal Output</span>
             {isError ? (
-              <span className="text-red-400 flex items-center gap-1"><AlertCircle className="w-3 h-3" /> Error</span>
+              <span className="text-red-400 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" /> Error
+              </span>
             ) : output && !loading ? (
-              <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Success</span>
+              <span className="text-emerald-400 flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" /> Success
+              </span>
             ) : null}
           </div>
           <pre className={`p-4 font-mono text-sm flex-1 overflow-auto whitespace-pre-wrap ${isError ? 'text-red-400' : 'text-zinc-200'}`}>
