@@ -21,7 +21,7 @@ export async function POST(req: Request) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'llama-3.1-8b-instant',
+        model: 'llama3-8b-8192',
         messages: [
           { role: 'system', content: 'You are DevKit Assistant, a helpful AI helper for software developers. Keep answers concise.' },
           ...formattedMessages,
