@@ -36,7 +36,7 @@ export default function AiChat() {
       } else {
         setMessages((prev) => [
           ...prev,
-          { role: 'assistant', content: data.error || `HTTP ${res.status}: API error` },
+          { role: 'assistant', content: data.error || `HTTP ${res.status}: API Error` },
         ]);
       }
     } catch (err: any) {
