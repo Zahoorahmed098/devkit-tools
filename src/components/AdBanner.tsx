@@ -13,12 +13,17 @@ export default function AdBanner() {
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch (err) {
-      console.error('AdSense push error:', err);
+      console.error('AdSense error:', err);
     }
   }, []);
 
   return (
-    <div className="my-6 text-center overflow-hidden min-h-[90px]">
+    <div className="w-full text-center overflow-hidden my-2">
+      <style jsx global>{`
+        ins.adsbygoogle[data-ad-status='unfilled'] {
+          display: none !important;
+        }
+      `}</style>
       <ins
         className="adsbygoogle"
         style={{ display: 'block' }}
