@@ -7,7 +7,10 @@ export async function POST(req: Request) {
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return NextResponse.json({ error: 'GEMINI_API_KEY missing' }, { status: 500 });
+      return NextResponse.json(
+        { error: 'GEMINI_API_KEY is not configured in Vercel environment variables.' },
+        { status: 500 }
+      );
     }
 
     const res = await fetch(
@@ -16,26 +19,33 @@ export async function POST(req: Request) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `You are DevKit Assistant, a helpful developer AI. Keep answers clear and concise.\nUser: ${lastUserMessage}` }] }]
-        })
+          contents: [
+            {
+              parts: [
+                {
+                  text: `You are DevKit Assistant, a helpful AI helper for developers. Keep answers concise.\nUser: ${lastUserMessage}`,
+                },
+              ],
+            },
+          ],
+        }),
       }
     );
 
     if (res.status === 429) {
       return NextResponse.json({
-        role: 'assistant',
-        content: 'DevKit Assistant high traffic rate limit reached. Please wait 15 seconds and try again!'
+        reply: 'DevKit AI is receiving high traffic right now. Please wait 15–20 seconds and try again!',
       });
     }
 
     const data = await res.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response generated.';
+    const assistantReply =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response generated.';
 
-    return NextResponse.json({ role: 'assistant', content: reply });
-  } catch (err) {
+    return NextResponse.json({ reply: assistantReply });
+  } catch (err: any) {
     return NextResponse.json({
-      role: 'assistant',
-      content: 'DevKit Assistant encountered a temporary error. Please try again.'
+      reply: 'DevKit Assistant encountered a temporary network issue. Please try again in a moment.',
     });
   }
 }
