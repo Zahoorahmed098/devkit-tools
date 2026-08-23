@@ -5,16 +5,16 @@ export default function AiAssistant() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-6 right-8 z-50">
       {!isOpen ? (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 border border-blue-400/30"
+          className="bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 border border-blue-400/30"
         >
           <span>💬</span> DevKit AI
         </button>
       ) : (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-[88vw] sm:w-80 h-96 p-4 shadow-2xl flex flex-col justify-between">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-[85vw] sm:w-80 h-96 p-4 shadow-2xl flex flex-col justify-between">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <span className="font-bold text-white text-xs">DevKit AI Assistant</span>
             <button
@@ -25,7 +25,7 @@ export default function AiAssistant() {
             </button>
           </div>
           <div className="flex-1 text-xs text-slate-400 py-4 overflow-y-auto">
-            Ask any questions regarding tool usage or code debugging.
+            Ask any question about tool usage or code debugging.
           </div>
           <input
             type="text"
