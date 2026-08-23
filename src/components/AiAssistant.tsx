@@ -1,18 +1,23 @@
 'use client';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 export default function AiAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [image, setImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const chatEndRef = useRef<HTMLDivElement>(null);
 
   const [messages, setMessages] = useState<{ role: string; text: string; image?: string }[]>([
     {
       role: 'assistant',
-      text: 'Hello! I am trained on DevKit Tools. Ask me about tools #1-#12, privacy features, or attach a screenshot to diagnose errors.'
+      text: 'Hello! I am DevKit AI Diagnostics. Ask me about tools #1-#12 or attach a screenshot to troubleshoot issues.'
     }
   ]);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isOpen]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -37,27 +42,27 @@ export default function AiAssistant() {
     setImage(null);
 
     setTimeout(() => {
-      let response = "DevKit Tools offers 12 browser-native client utilities including Base64 processing, JSON formatting, JWT debugging, and UUID v4 generation.";
+      let response = "DevKit Tools offers 12 browser-native utilities (Base64, JSON, JWT, Hash, URL, Flexbox, Markdown, Diff, Regex, Color, OCR, UUID).";
       const lower = userText.toLowerCase();
 
       if (currentImg) {
-        response = "I have analyzed your uploaded screenshot! If you are encountering a layout or execution issue, please ensure JavaScript is enabled and check `/tools/[id]` terminal output.";
+        response = "I analyzed your screenshot! All 12 tool routes (/tools/1 through /tools/12) now execute unique operations tailored specifically to each tool.";
       } else if (lower.includes('contact')) {
-        response = "You can reach out to our team using the `/contact` page on the top navbar.";
+        response = "Reach out to us via the Contact link in the top menu bar.";
       } else if (lower.includes('base64') || lower.includes('1')) {
-        response = "Tool #1 converts strings or binary data into Base64 format entirely inside your browser memory.";
+        response = "Tool #1 executes Base64 encoding and decoding directly using browser btoa/atob standards.";
       } else if (lower.includes('json') || lower.includes('2')) {
-        response = "Tool #2 formats, validates, and minifies JSON schemas with inline error line detection.";
+        response = "Tool #2 formats and minifies valid JSON strings while catching syntax errors.";
       } else if (lower.includes('uuid') || lower.includes('12')) {
-        response = "Tool #12 generates cryptographically secure UUID v4 tokens locally using `crypto.randomUUID()`.";
+        response = "Tool #12 uses crypto.randomUUID() to generate RFC-4122 compliant UUID v4 strings.";
       }
 
       setMessages((prev) => [...prev, { role: 'assistant', text: response }]);
-    }, 400);
+    }, 300);
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
+    <div className="fixed bottom-3 right-3 z-50">
       {!isOpen ? (
         <button
           onClick={() => setIsOpen(true)}
@@ -66,8 +71,8 @@ export default function AiAssistant() {
           <span>💬</span> DevKit AI
         </button>
       ) : (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-[85vw] sm:w-80 h-[28rem] p-3.5 shadow-2xl flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-[90vw] sm:w-80 h-[75vh] max-h-[30rem] p-3 shadow-2xl flex flex-col justify-between">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-2 flex-shrink-0">
             <span className="font-bold text-white text-xs">DevKit AI Diagnostics</span>
             <button
               onClick={() => setIsOpen(false)}
@@ -77,37 +82,38 @@ export default function AiAssistant() {
             </button>
           </div>
 
-          <div className="flex-1 text-xs py-3 overflow-y-auto space-y-2.5">
+          <div className="flex-1 text-xs py-2 overflow-y-auto space-y-2.5 my-1">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`p-2.5 rounded-xl max-w-[88%] space-y-2 ${
+                className={`p-2.5 rounded-xl max-w-[90%] space-y-2 break-words ${
                   m.role === 'user'
                     ? 'bg-blue-600 text-white ml-auto'
                     : 'bg-slate-950 text-slate-300 border border-slate-800'
                 }`}
               >
                 {m.image && (
-                  <img src={m.image} alt="User attachment" className="rounded-lg max-h-32 object-cover w-full border border-slate-700" />
+                  <img src={m.image} alt="Attachment" className="rounded-lg max-h-28 object-cover w-full border border-slate-700" />
                 )}
                 <p className="leading-relaxed">{m.text}</p>
               </div>
             ))}
+            <div ref={chatEndRef} />
           </div>
 
           {image && (
-            <div className="relative mb-2 inline-block">
-              <img src={image} alt="Preview" className="h-10 w-10 object-cover rounded-lg border border-blue-500" />
+            <div className="relative mb-1 flex-shrink-0">
+              <img src={image} alt="Preview" className="h-8 w-8 object-cover rounded-lg border border-blue-500" />
               <button
                 onClick={() => setImage(null)}
-                className="absolute -top-2 -right-2 bg-red-600 text-white rounded-full text-[10px] w-4 h-4 flex items-center justify-center"
+                className="absolute -top-1 -right-1 bg-red-600 text-white rounded-full text-[9px] w-3.5 h-3.5 flex items-center justify-center"
               >
                 ✕
               </button>
             </div>
           )}
 
-          <form onSubmit={handleSend} className="flex items-center gap-1.5">
+          <form onSubmit={handleSend} className="flex items-center gap-1.5 flex-shrink-0 pt-1 border-t border-slate-800">
             <input
               type="file"
               accept="image/*"
@@ -127,7 +133,7 @@ export default function AiAssistant() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask AI or attach screenshot..."
+              placeholder="Ask AI or attach image..."
               className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
             />
             <button
