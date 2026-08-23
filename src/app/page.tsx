@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import AdBanner from '@/components/AdBanner';
+import AiChat from '@/components/AiChat';
 
 export default function HomePage() {
   const tools = [
@@ -18,7 +19,7 @@ export default function HomePage() {
   ];
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-8">
+    <main className="max-w-6xl mx-auto px-4 py-8 relative pb-24">
       {/* Hero Section */}
       <div className="text-center py-8">
         <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
@@ -53,6 +54,37 @@ export default function HomePage() {
       <div className="mt-12">
         <AdBanner />
       </div>
+
+      {/* AdSense SEO & Documentation Content Section */}
+      <section className="mt-16 border-t border-slate-800 pt-10 text-slate-300 space-y-8">
+        <div>
+          <h2 className="text-2xl font-bold text-white mb-3">About DevKit Tools</h2>
+          <p className="text-slate-400 leading-relaxed">
+            DevKit Tools is a comprehensive suite of browser-native developer utilities designed for software engineers, frontend developers, and data analysts. All conversions, formatting, and string manipulation happen locally inside your browser session to ensure total security and zero data exposure.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <h3 className="text-lg font-semibold text-blue-400 mb-2">How to Use DevKit Utilities</h3>
+            <ul className="list-disc list-inside text-slate-400 text-sm space-y-2">
+              <li>Select any developer tool from the grid above (e.g., Base64, JSON Studio, or OCR).</li>
+              <li>Input your raw string, file payload, or code block directly into the editor pane.</li>
+              <li>Use the DevKit AI Assistant widget in the bottom-right corner to explain code errors or debug output instantly.</li>
+            </ul>
+          </div>
+
+          <div className="bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <h3 className="text-lg font-semibold text-blue-400 mb-2">Privacy & Client-Side Security</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              We prioritize developer data privacy. Unlike traditional remote API formatters, your raw payloads, JWT tokens, and uploaded images remain entirely within your browser memory and are never persisted on external storage servers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Assistant Floating Widget */}
+      <AiChat />
     </main>
   );
 }
