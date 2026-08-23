@@ -9,7 +9,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'GROQ_API_KEY is not configured.' }, { status: 500 });
     }
 
-    // Try multiple Groq models in order of availability
+    const systemInstruction = `You are DevKit Assistant, the official AI on DevKit Tools (https://devkit-tools-nine.vercel.app).
+- Primary Focus: Answer medical, health, and clinical queries accurately, clearly, and responsibly in simple language.
+- Site Support: Help users navigate and use all 12 DevKit web developer utilities (Base64, Color Studio, Compiler, Diff Checker, Flexbox, Glassmorphism, Hash Generator, JSON Formatter, JWT Decoder, Markdown Studio, OCR, Text Converter).
+- Tone: Helpful, simple, direct, clear, and concise. Avoid unnecessary meta explanations or filler.`;
+
     const modelsToTry = [
       'llama-3.3-70b-versatile',
       'llama-3.1-8b-instant',
@@ -30,7 +34,7 @@ export async function POST(req: Request) {
           messages: [
             {
               role: 'system',
-              content: 'You are DevKit AI, an expert developer assistant. Provide quick, accurate, and helpful answers.',
+              content: systemInstruction,
             },
             ...messages,
           ],
