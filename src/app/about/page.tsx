@@ -1,57 +1,31 @@
 export default function AboutPage() {
   return (
-    <main className="max-w-4xl mx-auto px-4 py-12 space-y-10 text-slate-300">
-      <div className="border-b border-slate-800 pb-6">
-        <h1 className="text-4xl font-extrabold text-white tracking-tight">About DevKit Tools</h1>
-        <p className="text-slate-400 text-base mt-2">
-          An open-access, browser-native utility platform engineered for software developers, system administrators, and security analysts.
+    <main className="max-w-4xl mx-auto px-4 py-10 space-y-8 text-slate-300">
+      <div className="border-b border-slate-800 pb-4">
+        <h1 className="text-3xl font-extrabold text-white">About DevKit Tools</h1>
+        <p className="text-slate-400 text-sm mt-1">
+          A client-side developer utility platform designed for web development, formatting, encoding, and debugging.
         </p>
       </div>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-white">1. Core Engineering Philosophy</h2>
-        <p className="leading-relaxed text-sm sm:text-base">
-          Modern web development workflows frequently demand rapid transformations: decoding JSON Web Tokens (JWTs), converting strings across casing formats, hashing passwords, generating CSS glassmorphism styles, or inspecting code diffs. However, using traditional online tools often introduces severe privacy risks, as third-party servers log inputs, API keys, or sensitive payload structures into database logs.
-        </p>
-        <p className="leading-relaxed text-sm sm:text-base">
-          <strong>DevKit Tools</strong> was architected from the ground up to operate on a zero-server data transfer principle. Every utility on this platform executes directly in memory using standard browser Web APIs, client-side WebAssembly modules, and local JavaScript engines.
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-white">1. Client-Side Engineering</h2>
+        <p className="text-sm leading-relaxed">
+          DevKit Tools provides instant, browser-native developer utilities. All operations run strictly within your local browser context using standard Web APIs and JavaScript engines without sending data to external servers.
         </p>
       </section>
 
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-white">2. Full Utility Ecosystem Breakdown</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 className="text-blue-400 font-bold text-lg">🔒 Encoding & Security Suite</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Includes real-time Base64 encoder/decoders, SHA-256 and MD5 hash generators, and JWT inspection modules. Decodes JSON payloads and verifies signature header structures locally.
-            </p>
-          </div>
-          <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 className="text-blue-400 font-bold text-lg">⚙️ Code Execution & Syntax</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              In-browser JavaScript compilation, interactive diff-check string comparisons, and live Markdown studio rendering with full syntax highlighting.
-            </p>
-          </div>
-          <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 className="text-blue-400 font-bold text-lg">🎨 UI Design & Layout Engines</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Visual CSS Flexbox builder with interactive alignment preview and a Glassmorphism generator with customizable backdrop blur and transparency controls.
-            </p>
-          </div>
-          <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 className="text-blue-400 font-bold text-lg">🤖 AI Assistance & OCR Scanning</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Equipped with DevKit AI assistant and client-side optical character recognition (OCR) to extract text directly from local image files without external cloud dependency.
-            </p>
-          </div>
-        </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-white">2. Developer Utility Ecosystem</h2>
+        <p className="text-sm leading-relaxed">
+          Our platform includes 12 individual utilities covering Base64 encoding/decoding, JSON schema validation, JWT inspection, cryptographic hashing (SHA-256/MD5), CSS layout building, Markdown live rendering, string diff checking, and optical character recognition (OCR).
+        </p>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-white">3. Platform Security & Data Integrity</h2>
-        <p className="leading-relaxed text-sm sm:text-base">
-          We maintain strict adherence to Web Content Accessibility Guidelines (WCAG) and modern web security protocols. No client-side inputs are stored in cookies, localStorage, or remote telemetry endpoints, ensuring full compliance with international privacy standards including GDPR, CCPA, and PECR.
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-white">3. Privacy & Performance Standards</h2>
+        <p className="text-sm leading-relaxed">
+          By eliminating server-side payloads, DevKit Tools guarantees maximum speed and zero data retention, ensuring complete compliance with global data privacy standards.
         </p>
       </section>
     </main>
