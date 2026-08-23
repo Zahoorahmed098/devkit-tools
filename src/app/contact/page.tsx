@@ -4,11 +4,6 @@ import React, { useState } from 'react';
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
     <main className="max-w-3xl mx-auto px-4 py-10 text-slate-300">
       <h1 className="text-2xl font-bold text-white mb-2">Contact Support</h1>
@@ -19,7 +14,7 @@ export default function ContactPage() {
           Thank you for reaching out! Your message has been received.
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-4 text-xs">
           <div>
             <label className="block text-slate-400 mb-1">Name</label>
             <input required type="text" className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-blue-500" />

@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Navbar() {
   return (
     <header className="w-full bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
-      <div className="w-full max-w-6xl mx-auto px-3 py-3 flex flex-col items-center justify-center gap-2">
+      <div className="w-full max-w-6xl mx-auto px-4 py-3 flex flex-col items-center justify-center gap-2">
         <Link href="/" className="text-base font-bold text-white tracking-tight">
           DevKit <span className="text-blue-500">Tools</span>
         </Link>
