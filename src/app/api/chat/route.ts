@@ -11,7 +11,7 @@ export async function POST(req: Request) {
 
     if (!apiKey) {
       return Response.json({ 
-        text: "Groq AI Diagnostics offline: GROQ_API_KEY environment variable is missing on Vercel." 
+        text: "Diagnostics Status: GROQ_API_KEY is missing in Vercel environment variables. Please check your Vercel project settings." 
       });
     }
 
@@ -19,16 +19,16 @@ export async function POST(req: Request) {
 
     const result = await generateText({
       model: groq('llama-3.3-70b-versatile'),
-      system: 'You are DevKit AI Diagnostics, a full-stack developer assistant built into a mobile browser utilities platform. Help users diagnose layout and utility execution issues.',
+      system: 'You are DevKit AI Diagnostics, a technical full-stack developer assistant embedded in a web browser utilities platform. Assist users with code, layout, and tool operations.',
       messages: messages.map((m: any) => ({
         role: m.role,
-        content: m.text || m.content || ''
+        content: typeof m.content === 'string' ? m.content : (m.text || '')
       })),
     });
 
     return Response.json({ text: result.text });
   } catch (error: any) {
-    console.error('Groq AI API Error:', error);
-    return Response.json({ text: `Diagnostics Error: ${error.message || 'Failed to query Groq AI.'}` });
+    console.error('Groq Execution Error:', error);
+    return Response.json({ text: `Diagnostics Error: ${error.message || 'Failed to process via Groq API.'}` });
   }
 }
