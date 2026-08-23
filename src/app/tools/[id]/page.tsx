@@ -19,7 +19,7 @@ const toolMetaData: Record<string, ToolMeta> = {
     category: 'Encoding & Security',
     defaultInput: 'Hello World!',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'The Base64 Encoder and Decoder utility converts raw text inputs into standard Base64 ASCII sequences and reverses encoded payloads back into plain readable text.',
+    manualText: 'Converts raw string payloads into Base64 ASCII sequences and decodes encoded strings back to plain text.',
     hasModes: true,
     modes: ['Encode', 'Decode']
   },
@@ -28,7 +28,7 @@ const toolMetaData: Record<string, ToolMeta> = {
     category: 'Formatting & Data',
     defaultInput: '{"name":"DevKit","status":"active","tools":12}',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Parses JSON inputs to validate structural syntax. Selecting Prettify adds clean 2-space indentation, while Minify condenses objects into single-line strings.',
+    manualText: 'Parses JSON objects to validate structural syntax. Prettifies with 2-space indentation or minifies to single-line output.',
     hasModes: true,
     modes: ['Prettify', 'Minify']
   },
@@ -37,74 +37,74 @@ const toolMetaData: Record<string, ToolMeta> = {
     category: 'Encoding & Security',
     defaultInput: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Splits standard three-part JSON Web Tokens into Header and Payload segments and decodes Base64Url strings in browser memory.'
+    manualText: 'Decodes JSON Web Token headers and payloads locally.'
   },
   '4': {
     title: 'Tool #4: Cryptographic Hash Generator',
     category: 'Security',
     defaultInput: 'DevKit2026',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Calculates SHA-256 and SHA-512 cryptographic message digests for text strings using browser Web Crypto APIs.',
+    manualText: 'Generates SHA-256 and SHA-512 hashes using browser crypto APIs.',
     hasModes: true,
     modes: ['SHA-256', 'SHA-512']
   },
   '5': {
     title: 'Tool #5: URL Encoder & Decoder',
     category: 'Encoding',
-    defaultInput: 'https://devkit.tools/search?q=test string & data=123',
+    defaultInput: 'https://devkit.tools/search?q=test string',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Translates reserved URI characters into percent-encoded entities or decodes URI parameters.',
+    manualText: 'Encodes and decodes web URLs and URI query parameters.',
     hasModes: true,
     modes: ['Encode', 'Decode']
   },
   '6': {
     title: 'Tool #6: CSS Flexbox / Grid Builder',
     category: 'Frontend',
-    defaultInput: 'flex flex-col items-center justify-center p-4 bg-slate-800 rounded-lg',
+    defaultInput: 'flex flex-col items-center justify-center p-4 bg-slate-800',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Generates responsive CSS flexbox and grid HTML container markup based on utility classes.'
+    manualText: 'Generates CSS container layouts from utility classes.'
   },
   '7': {
     title: 'Tool #7: Markdown Live Renderer',
     category: 'Content',
-    defaultInput: '# DevKit Markdown\n\nThis is **bold text** and a `code snippet`.',
+    defaultInput: '# DevKit Markdown\n\nThis is **bold text** and `code`.',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Parses raw Markdown syntax into styled HTML element structures.'
+    manualText: 'Parses raw Markdown syntax into rendered HTML markup.'
   },
   '8': {
     title: 'Tool #8: Text Diff Checker',
     category: 'Debugging',
-    defaultInput: 'Original text line 1\nOriginal text line 2\nOriginal text line 3',
+    defaultInput: 'Sample text line 1\nSample text line 2',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Compares text blocks line-by-line to evaluate character and line count variances.'
+    manualText: 'Measures character length and line count metrics.'
   },
   '9': {
     title: 'Tool #9: Regex Tester & Matcher',
     category: 'Debugging',
     defaultInput: 'user@example.com',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Evaluates regular expression search patterns against sample text strings in real-time.'
+    manualText: 'Tests regular expressions against input text strings.'
   },
   '10': {
     title: 'Tool #10: Interactive Color Code Converter',
     category: 'Frontend',
     defaultInput: '#3b82f6',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Select or input any color value to compute Hexadecimal, RGB, HSL, and Tailwind CSS palette equivalents.'
+    manualText: 'Converts HEX color values into RGB, HSL, and Tailwind CSS outputs.'
   },
   '11': {
     title: 'Tool #11: Client-Side OCR & Image Text Extractor',
     category: 'Utilities',
     defaultInput: '',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Upload any image file or screenshot to execute client-side character recognition locally inside browser memory.'
+    manualText: 'Extracts text from uploaded image files using local browser OCR.'
   },
   '12': {
     title: 'Tool #12: UUID v4 Generator',
     category: 'Utilities',
-    defaultInput: 'Click Execute to generate fresh UUID',
+    defaultInput: 'Click Execute to generate UUID',
     manualTitle: 'Exhaustive Operational Manual & Technical Specifications',
-    manualText: 'Generates RFC-4122 compliant version-4 Universally Unique Identifiers using native Web Crypto APIs.'
+    manualText: 'Generates RFC-4122 v4 UUID identifiers.'
   }
 };
 
@@ -167,7 +167,7 @@ export default function ToolPage({ params }: { params: Promise<{ id: string }> }
       } else if (id === '5') {
         setOutput(activeMode === 'Encode' ? encodeURIComponent(input) : decodeURIComponent(input));
       } else if (id === '6') {
-        setOutput(`<div className="${input}">\n  <div className="p-2 bg-blue-500 text-white">Item 1</div>\n  <div className="p-2 bg-slate-700 text-white">Item 2</div>\n</div>`);
+        setOutput(`<div className="${input}">\n  <div className="p-2 bg-blue-500 text-white">Item 1</div>\n</div>`);
       } else if (id === '7') {
         setOutput(`Rendered HTML:\n${input.replace(/^# (.*$)/gim, '<h1>$1</h1>').replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')}`);
       } else if (id === '8') {
@@ -175,7 +175,7 @@ export default function ToolPage({ params }: { params: Promise<{ id: string }> }
         setOutput(`Total Lines: ${lines.length}\nTotal Characters: ${input.length}`);
       } else if (id === '9') {
         const matches = input.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
-        setOutput(matches ? `Found ${matches.length} email match(es):\n${matches.join('\n')}` : `No matches found in target text.`);
+        setOutput(matches ? `Found ${matches.length} email match(es):\n${matches.join('\n')}` : `No matches found.`);
       } else if (id === '10') {
         const hex = selectedColor;
         const r = parseInt(hex.slice(1, 3), 16);
