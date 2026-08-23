@@ -6,41 +6,39 @@ export async function POST(req: Request) {
     const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
-      return NextResponse.json({ reply: 'Error: GROQ_API_KEY environment variable is missing in Vercel.' });
+      return NextResponse.json({ error: 'GROQ_API_KEY is not configured.' }, { status: 500 });
     }
 
-    const formattedMessages = messages.map((m: any) => ({
-      role: m.role,
-      content: m.content,
-    }));
-
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey.trim()}`,
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.2-11b-vision-preview',
+        model: 'llama-3.3-70b-versatile',
         messages: [
-          { role: 'system', content: 'You are DevKit Assistant, a helpful AI helper for software developers. Keep answers concise.' },
-          ...formattedMessages,
+          {
+            role: 'system',
+            content: 'You are DevKit AI, an expert software developer assistant integrated into DevKit Tools. Provide concise, helpful code snippets and explanations.',
+          },
+          ...messages,
         ],
-        max_tokens: 300,
+        temperature: 0.7,
+        max_tokens: 1024,
       }),
     });
 
-    const data = await res.json();
-
-    if (!res.ok) {
-      return NextResponse.json({
-        reply: `Groq Error (${res.status}): ${data?.error?.message || JSON.stringify(data)}`,
-      });
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      return NextResponse.json({ error: errData.error?.message || 'Failed to fetch AI response' }, { status: response.status });
     }
 
-    const assistantReply = data?.choices?.[0]?.message?.content || 'No response generated.';
-    return NextResponse.json({ reply: assistantReply });
+    const data = await response.json();
+    const reply = data.choices?.[0]?.message?.content || 'No response received.';
+
+    return NextResponse.json({ reply });
   } catch (err: any) {
-    return NextResponse.json({ reply: `Network Error: ${err.message}` });
+    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
   }
 }
