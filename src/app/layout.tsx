@@ -1,14 +1,9 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 
-const inter = Inter({ subsets: ['latin'] });
-
-export const metadata: Metadata = {
-  title: 'DevKit Tools - Browser-Based Utilities for Developers',
-  description: 'Client-side web development tools, converters, compilers, and AI assistant.',
+export const metadata = {
+  title: 'DevKit Tools - High-Performance Developer Utilities',
+  description: 'Client-side developer utilities with integrated AI diagnostic assistance.',
 };
 
 export default function RootLayout({
@@ -17,11 +12,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} bg-slate-950 text-slate-100 min-h-screen flex flex-col`}>
+    <html lang="en" className="h-full">
+      <body className="min-h-screen bg-slate-950 text-slate-100 flex flex-col antialiased overflow-x-hidden">
         <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <div className="flex-1 w-full max-w-full overflow-x-hidden">
+          {children}
+        </div>
       </body>
     </html>
   );
