@@ -126,6 +126,7 @@ export default function ToolPage({ params }: { params: Promise<{ id: string }> }
               type="color"
               value={selectedColor}
               onChange={(e) => setSelectedColor(e.target.value)}
+              aria-label="Palette Color Selector"
               className="w-14 h-14 rounded-xl cursor-pointer bg-transparent border-0"
             />
             <div 
@@ -139,8 +140,11 @@ export default function ToolPage({ params }: { params: Promise<{ id: string }> }
 
         {id === '11' && (
           <div className="space-y-3 bg-slate-950 p-5 rounded-2xl border border-slate-800">
-            <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider">Upload Image for Real Text Extraction</label>
+            <label htmlFor="ocr-file-input" className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+              Upload Image for Real Text Extraction
+            </label>
             <input
+              id="ocr-file-input"
               type="file"
               accept="image/*"
               onChange={handleImageOCR}
@@ -150,11 +154,16 @@ export default function ToolPage({ params }: { params: Promise<{ id: string }> }
         )}
 
         {id !== '11' && (
-          <>
+          <div className="space-y-2">
+            <label htmlFor="payload-input" className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+              Input Payload
+            </label>
             <textarea
+              id="payload-input"
               rows={4}
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              aria-label="Payload Input Textarea"
               className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs text-white font-mono"
             />
             <button
@@ -163,7 +172,7 @@ export default function ToolPage({ params }: { params: Promise<{ id: string }> }
             >
               Execute
             </button>
-          </>
+          </div>
         )}
 
         {(output || loading) && (
