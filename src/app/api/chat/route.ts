@@ -1,59 +1,32 @@
-import { NextResponse } from 'next/server';
+import { google } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {
     const { messages } = await req.json();
-    const apiKey = process.env.GROQ_API_KEY;
 
-    if (!apiKey) {
-      return NextResponse.json({ error: 'GROQ_API_KEY is not configured.' }, { status: 500 });
-    }
+    const result = await generateText({
+      model: google('gemini-2.5-flash'),
+      system: 'You are DevKit AI Diagnostics, an expert full-stack developer assistant embedded inside a mobile-friendly browser utilities platform. Analyze user questions and attached screenshots precisely to diagnose code or UI layout problems.',
+      messages: messages.map((m: any) => {
+        if (m.image) {
+          return {
+            role: m.role,
+            content: [
+              { type: 'text', text: m.text || 'Analyze this screenshot and diagnose UI layout or execution issues.' },
+              { type: 'image', image: m.image }
+            ]
+          };
+        }
+        return { role: m.role, content: m.text };
+      }),
+    });
 
-    const systemInstruction = `You are DevKit Assistant, the official AI on DevKit Tools (https://devkit-tools-nine.vercel.app).
-- Primary Focus: Help users navigate and use all 12 DevKit developer tools, analyze code snippets, debug error messages extracted from screenshots, and explain fixes clearly.
-- Tone: Professional, concise, helpful, and direct.`;
-
-    const modelsToTry = [
-      'llama-3.1-8b-instant',
-      'llama3-8b-8192',
-      'groq/compound-mini'
-    ];
-
-    let lastError = '';
-
-    for (const model of modelsToTry) {
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: model,
-          messages: [
-            {
-              role: 'system',
-              content: systemInstruction,
-            },
-            ...messages,
-          ],
-          temperature: 0.7,
-          max_tokens: 1024,
-        }),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        const reply = data.choices?.[0]?.message?.content || 'No response received.';
-        return NextResponse.json({ reply });
-      } else {
-        const errData = await response.json().catch(() => ({}));
-        lastError = errData.error?.message || `Failed with model ${model}`;
-      }
-    }
-
-    return NextResponse.json({ error: lastError }, { status: 400 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
+    return Response.json({ text: result.text });
+  } catch (error: any) {
+    console.error('AI API Error:', error);
+    return Response.json({ text: `API Error: ${error.message || 'Failed to process request'}` }, { status: 500 });
   }
 }
