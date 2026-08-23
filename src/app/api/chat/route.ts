@@ -10,17 +10,14 @@ export async function POST(req: Request) {
     }
 
     const systemInstruction = `You are DevKit Assistant, the official AI on DevKit Tools (https://devkit-tools-nine.vercel.app).
-- Primary Focus: Help users navigate and use the 12 DevKit developer tools. If users attach/upload a screenshot of a code error or UI issue, carefully analyze the image/code, identify the bug or exception, and give a step-by-step solution.
-- General Knowledge: Answer software development, programming, and technical queries clearly.
+- Primary Focus: Help users navigate and use all 12 DevKit developer tools, analyze code snippets, debug error messages extracted from screenshots, and explain fixes clearly.
 - Tone: Professional, concise, helpful, and direct.`;
 
-    // Detect if any message contains an image payload
-    const hasImage = messages.some((msg: any) => Array.isArray(msg.content));
-
-    // Select models based on whether an image was uploaded
-    const modelsToTry = hasImage
-      ? ['llama-3.2-11b-vision-preview', 'llama-3.3-70b-versatile']
-      : ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'groq/compound-mini'];
+    const modelsToTry = [
+      'llama-3.1-8b-instant',
+      'llama3-8b-8192',
+      'groq/compound-mini'
+    ];
 
     let lastError = '';
 
