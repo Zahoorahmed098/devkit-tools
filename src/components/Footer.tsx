@@ -2,17 +2,14 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-[#060911] py-8 mt-16 text-xs text-slate-400">
-      <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div>
-          <p className="font-semibold text-slate-200">DevKit Tools © 2026</p>
-          <p className="text-[11px] text-slate-500">Fast, local, browser-based web development utilities.</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-6">
-          <Link href="/about" className="hover:text-blue-400 transition-colors">About Us</Link>
-          <Link href="/privacy" className="hover:text-blue-400 transition-colors">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-blue-400 transition-colors">Terms of Service</Link>
+    <footer className="w-full bg-slate-950 border-t border-slate-800 py-8 text-slate-400 text-xs">
+      <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>© {new Date().getFullYear()} DevKit Tools. All rights reserved.</p>
+        <div className="flex gap-4">
+          <Link href="/about" className="hover:text-white">About Us</Link>
+          <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-white">Terms of Service</Link>
+          <Link href="/contact" className="hover:text-white">Contact Us</Link>
         </div>
       </div>
     </footer>

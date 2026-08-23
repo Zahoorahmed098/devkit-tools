@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
-import Script from 'next/script';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'DevKit Tools - Free Online Developer Utilities',
-  description: 'Fast, secure client-side developer utilities including JSON Formatter, Base64, Diff Checker, and AI Assistant.',
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  title: 'DevKit Tools - Browser-Based Utilities for Developers',
+  description: 'Client-side web development tools, converters, compilers, and AI assistant.',
 };
 
 export default function RootLayout({
@@ -12,17 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681834575283023"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-      </head>
-      <body className="bg-slate-950 text-slate-100 min-h-screen">
-        {children}
+    <html lang="en" className="dark">
+      <body className={`${inter.className} bg-slate-950 text-slate-100 min-h-screen flex flex-col`}>
+        <Navbar />
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );

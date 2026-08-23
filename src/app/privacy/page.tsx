@@ -1,10 +1,13 @@
-export default function PrivacyPolicy() {
+export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 text-slate-300">
-      <h1 className="text-3xl font-bold text-white mb-6">Privacy Policy</h1>
-      <p className="mb-4">At DevKit Tools (devkit-tools-nine.vercel.app), user privacy is our top priority. All developer utilities run 100% client-side in your browser.</p>
-      <h2 className="text-xl font-semibold text-white mt-8 mb-3">Cookies & Google AdSense</h2>
-      <p className="mb-4">Google, as a third-party vendor, uses cookies to serve ads based on user visits. You may opt out of personalized advertising via Google Ad Settings.</p>
-    </div>
+    <main className="max-w-4xl mx-auto px-4 py-12 space-y-6 text-slate-300">
+      <h1 className="text-3xl font-bold text-white">Privacy Policy</h1>
+      <p className="leading-relaxed">
+        Your privacy is important to us. DevKit Tools operates client-side utility functions. We do not store or inspect any text, code, images, or files processed using our web tools.
+      </p>
+      <p className="leading-relaxed">
+        We may use third-party advertising services like Google AdSense to serve ads when you visit our website. These services may use cookies to serve ads based on your visit to this and other sites.
+      </p>
+    </main>
   );
 }

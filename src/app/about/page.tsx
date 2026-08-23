@@ -1,8 +1,13 @@
-export default function AboutUs() {
+export default function AboutPage() {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 text-slate-300">
-      <h1 className="text-3xl font-bold text-white mb-6">About DevKit Tools</h1>
-      <p className="mb-4">DevKit Tools features 12 fast, privacy-focused browser utilities designed to speed up developer and designer workflows.</p>
-    </div>
+    <main className="max-w-4xl mx-auto px-4 py-12 space-y-6 text-slate-300">
+      <h1 className="text-3xl font-bold text-white">About DevKit Tools</h1>
+      <p className="leading-relaxed">
+        DevKit Tools is a dedicated suite of client-side developer utilities designed to make web development, formatting, encoding, and debugging faster and completely private.
+      </p>
+      <p className="leading-relaxed">
+        All tools process your inputs locally within your browser context without sending sensitive payload data to external servers.
+      </p>
+    </main>
   );
 }
