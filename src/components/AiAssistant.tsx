@@ -5,23 +5,33 @@ export default function AiAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<{ role: string; text: string }[]>([
-    { role: 'assistant', text: 'Hello! I am DevKit AI. How can I help you debug or process data today?' }
+    { role: 'assistant', text: 'Hello! I am DevKit AI. Ask me anything about developer tools, JSON formatting, Base64, or code debugging.' }
   ]);
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
 
-    const userMsg = input.trim();
-    setMessages((prev) => [...prev, { role: 'user', text: userMsg }]);
+    const query = input.trim();
+    setMessages((prev) => [...prev, { role: 'user', text: query }]);
     setInput('');
 
     setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', text: `Received: "${userMsg}". All utilities execute 100% locally in your browser memory for maximum security.` }
-      ]);
-    }, 400);
+      let reply = "I'm ready to help! You can use the utilities listed on this page for instant client-side string processing.";
+      const lower = query.toLowerCase();
+
+      if (lower.includes('hi') || lower.includes('hello') || lower.includes('hey')) {
+        reply = "Hey there! How can I assist you with your project or code today?";
+      } else if (lower.includes('uuid') || lower.includes('12')) {
+        reply = "Tool #12 allows you to generate random UUID v4 strings locally using browser cryptographic APIs.";
+      } else if (lower.includes('base64')) {
+        reply = "Base64 encoding converts binary or textual data into ASCII strings for safe transmission over HTTP and CSS assets.";
+      } else if (lower.includes('json')) {
+        reply = "You can use the JSON Prettifier to parse, format, and validate raw JSON strings with detailed error lines.";
+      }
+
+      setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
+    }, 300);
   };
 
   return (
