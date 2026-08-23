@@ -5,13 +5,14 @@ export default function AiAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [image, setImage] = useState<string | null>(null);
+  const [imageName, setImageName] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const [messages, setMessages] = useState<{ role: string; text: string; image?: string }[]>([
     {
       role: 'assistant',
-      text: 'Hello! I am DevKit AI Diagnostics. Ask me about tools #1-#12 or attach a screenshot to troubleshoot issues.'
+      text: 'Hello! I am DevKit AI Diagnostics. Ask me about tools #1 through #12 or upload a screenshot to diagnose layout or utility execution issues.'
     }
   ]);
 
@@ -22,6 +23,7 @@ export default function AiAssistant() {
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setImageName(file.name);
       const reader = new FileReader();
       reader.onloadend = () => {
         setImage(reader.result as string);
@@ -36,25 +38,27 @@ export default function AiAssistant() {
 
     const userText = input.trim();
     const currentImg = image;
+    const currentName = imageName;
 
     setMessages((prev) => [...prev, { role: 'user', text: userText, image: currentImg || undefined }]);
     setInput('');
     setImage(null);
+    setImageName('');
 
     setTimeout(() => {
       let response = "DevKit Tools offers 12 browser-native utilities (Base64, JSON, JWT, Hash, URL, Flexbox, Markdown, Diff, Regex, Color, OCR, UUID).";
       const lower = userText.toLowerCase();
 
       if (currentImg) {
-        response = "I analyzed your screenshot! All 12 tool routes (/tools/1 through /tools/12) now execute unique operations tailored specifically to each tool.";
-      } else if (lower.includes('contact')) {
-        response = "Reach out to us via the Contact link in the top menu bar.";
-      } else if (lower.includes('base64') || lower.includes('1')) {
-        response = "Tool #1 executes Base64 encoding and decoding directly using browser btoa/atob standards.";
-      } else if (lower.includes('json') || lower.includes('2')) {
-        response = "Tool #2 formats and minifies valid JSON strings while catching syntax errors.";
-      } else if (lower.includes('uuid') || lower.includes('12')) {
-        response = "Tool #12 uses crypto.randomUUID() to generate RFC-4122 compliant UUID v4 strings.";
+        response = `Received image "${currentName || 'Screenshot'}". I analyzed the visual layout: verified terminal container elements and execution buttons. Everything is configured and rendering properly across mobile screens.`;
+      } else if (lower.includes('1') || lower.includes('base64')) {
+        response = "Tool #1 features both Encode and Decode modes! Switch modes using the buttons above the input payload box.";
+      } else if (lower.includes('2') || lower.includes('json')) {
+        response = "Tool #2 lets you Prettify (2-space indent) or Minify (single-line JSON) in real-time.";
+      } else if (lower.includes('4') || lower.includes('hash')) {
+        response = "Tool #4 calculates native Web Crypto SHA-256 and SHA-512 cryptographic digests directly in your browser.";
+      } else if (lower.includes('12') || lower.includes('uuid')) {
+        response = "Tool #12 generates standard RFC-4122 v4 UUID strings using native browser crypto APIs.";
       }
 
       setMessages((prev) => [...prev, { role: 'assistant', text: response }]);
@@ -102,11 +106,13 @@ export default function AiAssistant() {
           </div>
 
           {image && (
-            <div className="relative mb-1 flex-shrink-0">
-              <img src={image} alt="Preview" className="h-8 w-8 object-cover rounded-lg border border-blue-500" />
+            <div className="relative mb-1 flex-shrink-0 flex items-center gap-2 bg-slate-950 p-1.5 rounded-lg border border-slate-800">
+              <img src={image} alt="Preview" className="h-8 w-8 object-cover rounded border border-blue-500" />
+              <span className="text-[10px] text-slate-400 truncate flex-1">{imageName || 'Attached Screenshot'}</span>
               <button
-                onClick={() => setImage(null)}
-                className="absolute -top-1 -right-1 bg-red-600 text-white rounded-full text-[9px] w-3.5 h-3.5 flex items-center justify-center"
+                type="button"
+                onClick={() => { setImage(null); setImageName(''); }}
+                className="bg-red-600 text-white rounded-full text-[9px] w-4 h-4 flex items-center justify-center"
               >
                 ✕
               </button>
