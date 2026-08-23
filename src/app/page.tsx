@@ -1,5 +1,4 @@
-'use client';
-import React, { useState } from 'react';
+import Link from 'next/link';
 
 const toolsList = [
   { id: '1', name: 'Base64 Encoder / Decoder', cat: 'Encoding & Security', desc: 'Convert text or binary data into standard Base64 format and decode encoded strings in real-time.' },
@@ -17,17 +16,6 @@ const toolsList = [
 ];
 
 export default function HomePage() {
-  const [uuid, setUuid] = useState('Click button to generate UUID');
-
-  const generateUUID = () => {
-    const newUuid = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-      const r = (Math.random() * 16) | 0;
-      const v = c === 'x' ? r : (r & 0x3) | 0x8;
-      return v.toString(16);
-    });
-    setUuid(newUuid);
-  };
-
   return (
     <main className="max-w-6xl mx-auto px-4 py-8 space-y-10">
       <section className="text-center space-y-3 pt-4">
@@ -35,7 +23,7 @@ export default function HomePage() {
           DevKit <span className="text-blue-500">Tools</span> Platform
         </h1>
         <p className="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto">
-          High-performance, client-side developer utilities featuring zero-server data transfer, integrated AI diagnostic assistance, and comprehensive step-by-step documentation for modern software engineering workflows.
+          High-performance, client-side developer utilities featuring zero-server data transfer, integrated AI diagnostic assistance, and comprehensive step-by-step documentation.
         </p>
       </section>
 
@@ -46,50 +34,32 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {toolsList.map((tool) => (
-            <div key={tool.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded border border-blue-800/40">
-                  {tool.cat}
-                </span>
-                <span className="text-xs font-mono text-slate-500">#{tool.id}</span>
-              </div>
+            <div key={tool.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded border border-blue-800/40">
+                    {tool.cat}
+                  </span>
+                  <span className="text-xs font-mono text-slate-500">#{tool.id}</span>
+                </div>
 
-              <div>
-                <h3 className="text-base font-bold text-white mb-1">{tool.name}</h3>
+                <h3 className="text-base font-bold text-white">{tool.name}</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">{tool.desc}</p>
+
+                <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3 space-y-1 text-xs">
+                  <div className="font-bold text-slate-200 text-[11px]">📖 Instruction Manual & Usage Guide</div>
+                  <p className="text-slate-400 text-[11px]">
+                    <strong className="text-slate-300">Overview:</strong> Executes 100% locally in browser memory.
+                  </p>
+                </div>
               </div>
 
-              {/* Tool #12 Interactive Execution Fix */}
-              {tool.id === '12' ? (
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-mono text-xs text-blue-400 break-all bg-slate-900 p-2 rounded border border-slate-800 select-all">
-                    {uuid}
-                  </div>
-                  <button
-                    onClick={generateUUID}
-                    className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs py-2 rounded-lg transition"
-                  >
-                    Generate UUID v4
-                  </button>
-                </div>
-              ) : (
-                <button className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs py-2 rounded-lg transition">
-                  Open Tool →
-                </button>
-              )}
-
-              {/* Restored Instruction Manual & Usage Guide */}
-              <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3 space-y-1.5 text-xs">
-                <div className="font-bold text-slate-200 flex items-center gap-1.5 text-[11px]">
-                  📖 Instruction Manual & Usage Guide
-                </div>
-                <p className="text-slate-400 text-[11px]">
-                  <strong className="text-slate-300">Overview:</strong> Utility processes inputs natively inside browser memory.
-                </p>
-                <p className="text-slate-400 text-[11px]">
-                  <strong className="text-slate-300">How to Use:</strong> Provide input payloads into the interactive interface to generate instant output strings.
-                </p>
-              </div>
+              <Link
+                href={`/tools/${tool.id}`}
+                className="w-full text-center bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs py-2.5 rounded-lg transition block"
+              >
+                Open Utility Terminal →
+              </Link>
             </div>
           ))}
         </div>
